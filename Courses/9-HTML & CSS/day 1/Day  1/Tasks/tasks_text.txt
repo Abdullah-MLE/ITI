@@ -1,0 +1,260 @@
+================================================================================
+IMAGE: 1.png
+================================================================================
+About Victoria Kirst
+
+My name is Victoria and I am jolly, clumsy, and four-eyed.
+
+--------------------------------------------------------------------------------
+
+My Classes This Quarter
+
+• CSE 451 - Operating Systems
+• CSE 471 - Computer Design and Organization
+• PHYS 121 - Physics: Mechanics
+• CSE 498 - Research w/ Prof. Luis Ceze
+
+My Favorite Movies
+
+(I actually don't watch too many movies, so...here goes!)
+
+1. The last 30 minutes of Forrest Gump (IMDB)
+2. Star Trek Episode V with Zazu (IMDB)
+3. Fight Club (not really, but I've seen like 3 movies total so this is my 3rd fave by technicality) (IMDB)
+
+My Moods
+
+Happy: [Image: green toy]   Sad: [Image: puppy]
+
+Fun Facts About My Neighbors
+
+• Sue Smith: Effervescent is a word that describes her.
+• Bill Thompson: Loves playing Yu-Gi-Oh.
+
+W3C XHTML 1.1   W3C CSS
+
+
+================================================================================
+IMAGE: 2.PNG
+================================================================================
+Lab 1: Basic HTML and CSS
+
+This lab is based on the lab assignment on the "Web Programming Step by Step" by Marty Stepp, Jessica Miller, and Victoria Kirst.
+
+The purpose of this lab is to practice writing basic web pages with HTML and CSS and uploading them to the Web.
+
+Lab 1 Resources
+
+1. Lecture Slides.
+2. http://www.w3schools.com/html
+3. http://www.w3schools.com/css
+
+Exercises for Today:
+
+1. "About Me" Page
+2. Style Your Page with CSS
+3. Validate Your Page
+4. Upload Your Page to the Web
+5. Advanced Style Techniques
+6. Favorite Movie
+7. Decrementing ol
+
+Exercise 1: "About Me" Page
+
+Create a page named aboutme.html that describes you. (You can use DreamWeaver or Notepad++). On your page, include some or all of the following information:
+
+• Your name
+• A description of yourself in two sentences or less. Emphasize the most important word(s) by putting them in bold.
+• A list of classes you are taking right now at Temple.
+• Your 3 favorite movies, books, or TV shows, in order. Make at least one link to an interesting site about that tv show/movie/book, such as its IMDB page.
+• Two images, one that represents you when you're happy and the other to represent you when you're sad.
+  (These can be any images you like. Consider searching for images on Google Image Search)
+• Something interesting about one or more of your neighbors (people sitting at computers next to you)
+
+(You may be tempted to spend all 50 of your minutes on this part of the lab. But try to keep the page somewhat short so that you can attempt some of the other exercises.)
+
+To see your page in the web browser, in Firefox, click File, Open File... and browse to your page file to open it.
+
+Write your page using valid XHTML 1.1. Include a link from your page to the W3C XHTML Validator, using the following image and linking to the following site:
+
+• image: http://www.w3.org/Icons/valid-xhtml11
+• site: http://validator.w3.org/check/referer
+
+The next task will be to write a stylesheet for your page, so also include a link to the W3C CSS Validator, using the following image and linking to the following site:
+
+• image: http://jigsaw.w3.org/css-validator/images/vcss
+• site: http://jigsaw.w3.org/css-validator/check/referer
+
+For example, the following About Me page describes textbook coauthor, Victoria Kirst (between, but not including, the thick black lines):
+
+
+================================================================================
+IMAGE: 3.PNG
+================================================================================
+Here at Nick's Beef Jerky, we search the planet for the best beef jerky and deliver it to your doorstep. Nobody can beat our prices or our flavors! Sign up now to receive more information about our products, or check out our full list of flavors.
+
+Our Top Products
+
+1. Teriyaki
+2. BBQ
+3. Spicy Pepper
+
+Ways to order
+
+• Order Online via PayPal
+• Order via Phone: 859-472-4219
+
+--------------------------------------------------------------------------------
+Let's go to Nick's test page
+
+
+================================================================================
+IMAGE: 4.png
+================================================================================
+BLACK GOOSE BISTRO
+
+--------------------------------------------------------------------------------
+
+The Restaurant
+
+The Black Goose Bistro offers casual lunch and dinner fare in a hip atmosphere. The menu changes regularly to highlight the freshest ingredients.
+
+Catering Services
+
+You have fun... we'll do the cooking. Black Goose Catering can handle events from snacks for bridge club to elegant corporate fundraisers.
+
+Location and Hours
+
+Seekonk, Massachusetts;
+Monday through Thursday 11am to 9pm,
+Friday and Saturday, 11am to midnight
+
+
+================================================================================
+IMAGE: Table (1).png
+================================================================================
+[Top-Left Cell]
+This is a paragraph about me, Ian!
+
+This is another paragraph about me, Ian!
+
+[Top-Right Cell]
+Random Names
++--------+--------+
+| J. Doe | P. Day |
++--------+--------+
+| R. Bob | T. Sam |
++--------+--------+
+| Contact me for  |
+|     details     |
++-----------------+
+
+[Bottom-Left Cell]
+Free Software
+
+1. Linux
+2. Apache
+3. MySQL
+4. PHP
+
+[Bottom-Right Cell]
+HELLO
+
+
+================================================================================
+IMAGE: Table (2).png
+================================================================================
+Create a table.
+
+RGB Colors
+
+Examples
+----------------------------------------
+Black       | #000000
+Red         | #ff0000
+Green       | #00ff00
+Blue        | #0000ff
+Yellow      | #ffff00
+Magenta     | #ff00ff
+Cyan        | #00ffff
+(White)     | #ffffff
+My Color    | #d0b000
+
+
+================================================================================
+IMAGE: Table (3).png
+================================================================================
+Headers:
+Team Name | Start Date | End Date | Show on Roster
+
+Row 1 (spans across):
+Move to another Team
+
+Row 2:
+edit | Team A | 19/01/2012 | Ongoing | yes | delete
+
+Row 3:
+edit | Team B | 24/10/2011 | 18/01/2012 | no | delete
+
+Row 4 (spans across):
+Not in a team between 12/08/2011 and 23/10/2011. Add to a Team
+
+Row 5:
+edit | Team B | 1/01/2011 | 11/08/2011 | yes | delete
+
+Row 6 (spans across):
+Add to a team prior to 01/01/2011
+
+
+================================================================================
+IMAGE: Table.jpg
+================================================================================
+chose your plan
+
+Plans:
+starter     | corporate   | business    | professional
+$10         | $20         | $30         | $40
+per month   | per month   | per month   | per month
+
+Specifications:
+Amount of space:
+- starter: 10GB Disk space
+- corporate: 20GB Disk space
+- business: 30GB Disk space
+- professional: 40GB Disk space
+
+Bandwith per month:
+- starter: 100GB Bandwith
+- corporate: 200GB Bandwith
+- business: 300GB Bandwith
+- professional: 400GB Bandwith
+
+MySQL Databases:
+- starter: 1 Databases
+- corporate: 2 Databases
+- business: 3 Databases
+- professional: 4 Databases
+
+E-mail accounts:
+- starter: 1 Accounts
+- corporate: 2 Accounts
+- business: 3 Accounts
+- professional: 4 Accounts
+
+24h support:
+- starter: [Checkmark]
+- corporate: [Checkmark]
+- business: [Checkmark]
+- professional: [Checkmark]
+
+E-mail support:
+- starter: [X mark]
+- corporate: [X mark]
+- business: [X mark]
+- professional: [X mark]
+
+Footer:
+starter:      $10 per month  ->  [Sign up]
+corporate:    $20 per month  ->  [Sign up]
+business:     $30 per month  ->  [Sign up]
+professional: $40 per month  ->  [Sign up]

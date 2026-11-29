@@ -1,8 +1,6 @@
 #include <iostream>
 using namespace std;
 
-#include <termios.h>
-#include <unistd.h>
 
 #include "../include/lib.h"
 

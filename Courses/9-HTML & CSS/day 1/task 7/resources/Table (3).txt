@@ -1,0 +1,20 @@
+Headers:
+Team Name | Start Date | End Date | Show on Roster
+
+Row 1 (spans across):
+Move to another Team
+
+Row 2:
+edit | Team A | 19/01/2012 | Ongoing | yes | delete
+
+Row 3:
+edit | Team B | 24/10/2011 | 18/01/2012 | no | delete
+
+Row 4 (spans across):
+Not in a team between 12/08/2011 and 23/10/2011. Add to a Team
+
+Row 5:
+edit | Team B | 1/01/2011 | 11/08/2011 | yes | delete
+
+Row 6 (spans across):
+Add to a team prior to 01/01/2011

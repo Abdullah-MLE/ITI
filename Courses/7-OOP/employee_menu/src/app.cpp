@@ -1,5 +1,8 @@
 #include "../include/app.h"
 
+#include <termios.h>
+#include <unistd.h>
+
 #include "../include/lib.h"
 
 // ============ employee class ============
@@ -71,7 +74,7 @@ char getch_linux() {
   struct termios old_settings{};
   struct termios new_settings{};
 
-  // Save original settings
+  // get original settings
   tcgetattr(0, &old_settings);
 
   // Copy settings

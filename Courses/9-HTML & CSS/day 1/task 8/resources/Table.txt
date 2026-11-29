@@ -1,0 +1,54 @@
+chose your plan
+
+Plans:
+starter     | corporate   | business    | professional
+$10         | $20         | $30         | $40
+per month   | per month   | per month   | per month
+
+Specifications:
+Amount of space:
+- starter: 10GB Disk space
+- corporate: 20GB Disk space
+- business: 30GB Disk space
+- professional: 40GB Disk space
+
+Bandwith per month:
+- starter: 100GB Bandwith
+- corporate: 200GB Bandwith
+- business: 300GB Bandwith
+- professional: 400GB Bandwith
+
+MySQL Databases:
+- starter: 1 Databases
+- corporate: 2 Databases
+- business: 3 Databases
+- professional: 4 Databases
+
+E-mail accounts:
+- starter: 1 Accounts
+- corporate: 2 Accounts
+- business: 3 Accounts
+- professional: 4 Accounts
+
+24h support:
+- starter: [Checkmark]
+- corporate: [Checkmark]
+- business: [Checkmark]
+- professional: [Checkmark]
+
+E-mail support:
+- starter: [X mark]
+- corporate: [X mark]
+- business: [X mark]
+- professional: [X mark]
+
+Footer:
+starter:      $10 per month  ->  [Sign up]
+corporate:    $20 per month  ->  [Sign up]
+business:     $30 per month  ->  [Sign up]
+professional: $40 per month  ->  [Sign up]
+
+#5a5858
+#9a9696
+#202020
+#43b8e6

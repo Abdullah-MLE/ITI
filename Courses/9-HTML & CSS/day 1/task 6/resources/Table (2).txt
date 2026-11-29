@@ -1,0 +1,15 @@
+Create a table.
+
+RGB Colors
+
+Examples
+----------------------------------------
+Black       | #000000
+Red         | #ff0000
+Green       | #00ff00
+Blue        | #0000ff
+Yellow      | #ffff00
+Magenta     | #ff00ff
+Cyan        | #00ffff
+(White)     | #ffffff
+My Color    | #d0b000
