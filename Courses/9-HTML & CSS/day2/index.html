@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <div class="header" hight>
+      <h1>Sponsorship</h1>
+      <img src="./resources/duck.png" alt="" />
+    </div>
+    <div class="body">
+      <form action="action_page.html" method="get">
+        <input
+          type="button"
+          onclick="alert('Hello World!')"
+          value="Click Me!"
+        />
+        <br />
+        <input type="checkbox" id="vehicle1" name="vehicle1" value="Bike" />
+        <label for="vehicle1"> I have a bike</label><br />
+        <input type="checkbox" id="vehicle2" name="vehicle2" value="Car" />
+        <label for="vehicle2"> I have a car</label><br />
+        <input type="checkbox" id="vehicle3" name="vehicle3" value="Boat" />
+        <label for="vehicle3"> I have a boat</label>
+        <br />
+        <label for="favcolor">Select your favorite color:</label>
+        <input type="color" id="favcolor" name="favcolor" />
+        <br />
+        <label for="birthday">Birthday:</label>
+        <input type="date" id="birthday" name="birthday" />
+        <br />
+        <label for="birthdaytime">Birthday (date and time):</label>
+        <input type="datetime-local" id="birthdaytime" name="birthdaytime" />
+        <br />
+        <label for="email">Enter your email:</label>
+        <input type="email" id="email" name="email" />
+        <br />
+        <label for="myfile">Select a file:</label>
+        <input type="file" id="myfile" name="myfile" />
+        <br />
+        <input type="hidden" id="custId" name="custId" value="3487" />
+        <br />
+        <input type="radio" id="html" name="fav_language" value="HTML" />
+        <label for="html">HTML</label><br />
+        <input type="radio" id="css" name="fav_language" value="CSS" />
+        <label for="css">CSS</label><br />
+        <input
+          type="radio"
+          id="javascript"
+          name="fav_language"
+          value="JavaScript"
+        />
+        <label for="javascript">JavaScript</label>
+        <br />
+        <label for="vol">Volume (between 0 and 50):</label>
+        <input type="range" id="vol" name="vol" min="0" max="50" />
+        <br />
+        <label for="gsearch">Search:</label>
+        <input type="search" id="gsearch" name="gsearch" />
+        <br />
+        <label for="birthdaytime">Birthday (date and time):</label>
+        <input type="datetime-local" id="birthdaytime" name="birthdaytime" />
+        <br />
+        <label for="homepage">Add your homepage:</label>
+        <input type="url" id="homepage" name="homepage" />
+        <br />
+        <label for="week">Select a week:</label>
+        <input type="week" id="week" name="week" />
+
+        <br />
+        <input
+          type="image"
+          src="./resources/submit.gif"
+          alt="Submit"
+          width="48"
+          height="48"
+        />
+        <input type="reset" value="Reset" />
+
+        <table border="5">
+          <tr>
+            <td colspan="3">
+              <img src="./resources/icon1.png" alt="" />
+            </td>
+          </tr>
+          <tr>
+            <td colspan="3">non-profit org</td>
+          </tr>
+          <tr>
+            <td>
+              <label for="name_box">name</label>
+            </td>
+            <td colspan="3">
+              <label for="phone_box">phone number</label>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <input id="name_box" type="text" />
+            </td>
+            <td colspan="3">
+              <input type="text" id="phone_box" />
+            </td>
+          </tr>
+          <tr>
+            <td colspan="3">
+              <label for="street_box">street address</label>
+            </td>
+          </tr>
+          <tr>
+            <td colspan="3">
+              <input type="text" id="street_box" />
+            </td>
+          </tr>
+          <tr>
+            <br />
+          </tr>
+          <tr>
+            <td colspan="3">
+              <img src="./resources/icon2.png" alt="" />
+            </td>
+          </tr>
+          <tr>
+            <td colspan="3">sponsor contact info</td>
+          </tr>
+          <tr>
+            <td><label for="first_name_box">first name</label></td>
+            <td colspan="3"><label for="last_name_box">last name</label></td>
+          </tr>
+          <tr>
+            <td>
+              <input type="text" id="first_name_box" />
+            </td>
+            <td colspan="3">
+              <input type="text" id="last_name_box" />
+            </td>
+          </tr>
+          <tr>
+            <td colspan="3">street address</td>
+          </tr>
+          <tr>
+            <td><label for="city_box">city</label></td>
+            <td><label for="state_box">state</label></td>
+            <td><label for="zip_code_box">zip code</label></td>
+          </tr>
+          <tr>
+            <td>
+              <input type="text" id="city_box" />
+            </td>
+            <td>
+              <input type="text" id="state_box" />
+            </td>
+            <td>
+              <input type="number" id="zip_code_box" />
+            </td>
+          </tr>
+          <tr>
+            <td><br /></td>
+          </tr>
+          <tr>
+            <td colspan="3">
+              <img src="./resources/icon3.png" alt="" />
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <label for="donation_smount_select">donation smount:</label>
+            </td>
+            <td colspan="2">
+              <label for="payment_method_select">payment method:</label>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <select name="donation_smount" id="donation_smount_select">
+                <option value="">$10</option>
+                <option value="">$20</option>
+                <option value="">$30</option>
+                <option value="">$40</option>
+                <option value="">$50</option>
+                <option value="">$100</option>
+              </select>
+            </td>
+            <td colspan="2">
+              <select name="payment_method" id="payment_method_select">
+                <option value="">credit card</option>
+                <option value="">debit card</option>
+                <option value="">paypal</option>
+                <option value="">bitcoin</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td colspan="3">
+              <input type="submit" value="Submit" />
+            </td>
+          </tr>
+        </table>
+      </form>
+    </div>
+    <div class="footer"></div>
+  </body>
+</html>

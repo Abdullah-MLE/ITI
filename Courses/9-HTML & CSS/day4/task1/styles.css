@@ -1,0 +1,139 @@
+* {
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+}
+
+.main {
+  display: flex;
+  background: radial-gradient(circle at center, #ffffff, #fffbdc);
+  padding: 10px;
+  margin: 10px;
+  margin-top: 30px;
+  width: 80%;
+  transition: all 1s ease-out;
+  border: 3px solid black;
+  border-radius: 50px;
+  box-shadow: 10px 10px 10px gray;
+}
+
+.main:hover {
+  transform: skew(10deg);
+  box-shadow: 30px 30px 30px rgb(120, 113, 88);
+}
+
+.main:active {
+  transform: scale(0.5);
+}
+
+/* ========= Image Styles ========= */
+
+img {
+  width: 170px;
+  background: #dcffdc;
+  margin: 10px;
+  transition: all 1s ease-out;
+  border: 3px solid rgb(255, 117, 117);
+  border-radius: 20px;
+  box-shadow: 10px 10px 10px gray;
+}
+
+img:hover {
+  width: 180px;
+  box-shadow: 20px 20px 20px rgb(255, 117, 117);
+}
+
+img:active {
+  transform: scale(3);
+  box-shadow: 20px 20px 20px rgb(255, 117, 117);
+}
+
+.pic_part {
+  width: 850px;
+  height: 650px;
+  background: radial-gradient(circle at center, #ffffff, #dce6ff);
+  padding: 10px;
+  margin: 10px;
+  overflow: auto;
+  border: 3px solid black;
+  border-radius: 50px;
+  box-shadow: 10px 10px 10px gray;
+}
+
+/* ========= text styles ========= */
+
+.text_part {
+  width: 400px;
+  height: 650px;
+  background: radial-gradient(circle at center, #ffffff, #ffe3dc);
+  display: flex;
+  padding: 10px;
+  margin: 10px;
+  overflow: auto;
+  border: 3px solid black;
+  border-radius: 50px;
+  box-shadow: 10px 10px 10px gray;
+}
+
+.text_part .text {
+  /* background: #ffdcff; */
+  padding: 10px;
+  margin: 10px;
+  text-align: center;
+}
+
+.text_part:hover {
+  text-decoration: underline;
+  background-color: #f9ff47;
+}
+
+.text_part .bar {
+  width: 2px;
+  background: rgb(255, 149, 149);
+  padding: 1px;
+  margin: 1px;
+}
+
+mark {
+  background-color: rgb(255, 163, 163);
+}
+
+.text_part mark:active {
+  background-color: rgb(255, 117, 117);
+}
+
+/* =========== mida qurey =========== */
+@media (max-width: 600px) {
+  /* change the imges to be 45 degree
+  and when hover 90 degree
+  remove the bar
+  change the border colors
+  remove the hover skew
+  and when active the img it makes the border dashed
+   */
+  img {
+    transform: rotate(45deg);
+  }
+  img:hover {
+    transform: rotate(0deg);
+  }
+  .text_part .bar {
+    display: none;
+  }
+  .text_part {
+    border-color: rgb(68, 0, 255);
+  }
+  .main {
+    border-color: rgb(68, 0, 255);
+  }
+  .main:hover {
+    transform: none;
+  }
+  img:active {
+    border-style: dashed;
+  }
+}

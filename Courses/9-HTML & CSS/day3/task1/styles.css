@@ -1,0 +1,125 @@
+* {
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  background-color: #f7eee6;
+}
+
+.header {
+  margin: 10px;
+  padding: 10px;
+  /* border: 3px solid blue; */
+  overflow: hidden;
+}
+
+.header .left {
+  margin: 10px;
+  /* border: 3px solid red; */
+  float: left;
+  overflow: hidden;
+}
+
+.header .left img {
+  margin: 10px;
+  width: 50px;
+  /* border: 3px solid red; */
+  float: left;
+}
+
+.header .left h1 {
+  margin: 10px;
+  /* border: 3px solid red; */
+  float: right;
+}
+
+.header .right {
+  margin: 10px;
+  /* border: 3px solid red; */
+  float: right;
+}
+
+.header .right .vertical_bar {
+  margin: 10px;
+  /* border: 3px solid red; */
+  float: left;
+  width: 1px;
+  height: 50px;
+  background-color: gray;
+  float: left;
+  margin-left: 20px;
+  margin-top: 10px;
+}
+
+.header .right span {
+  margin: 10px;
+  /* border: 3px solid red; */
+  float: right;
+}
+
+.nav {
+  margin: 10px;
+  padding: 10px;
+  /* border: 3px solid blue; */
+  overflow: hidden;
+  /* clearboth */
+  background: #7f4f2b;
+  color: white;
+}
+
+.nav ul {
+  list-style: none;
+}
+
+.nav ul li {
+  float: left;
+  padding-left: 10px;
+  /* border: 3px solid red; */
+}
+
+.body {
+  /* border: 3px solid blue; */
+  overflow: hidden;
+  margin: 10px;
+  padding: 10px;
+}
+
+.body .big_image img {
+  width: 250px;
+  float: left;
+  padding: 10px;
+  /* border: 3px solid red; */
+}
+
+.body .article_text {
+  float: left;
+  padding: 10px;
+  /* border: 3px solid red; */
+}
+
+.body .related_articles {
+    float: rigth;
+    padding: 10px;
+    /* border: 3px solid red; */
+    overflow: hidden;
+}
+
+.body .related_articles img {
+  width: 50px;
+}
+
+.body .related_articles h3{
+    background-color: #312f29;
+    color: white;
+}
+
+
+.fotter {
+  /* border: 3px solid blue; */
+  overflow: hidden;
+  margin: 10px;
+  padding: 10px;
+  background-color: #7f4f2b;
+  color: white;
+}

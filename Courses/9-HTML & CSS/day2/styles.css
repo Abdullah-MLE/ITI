@@ -1,0 +1,32 @@
+/* *{
+    padding: 0;    
+    margin: 0;
+}
+
+.header, .footer{
+    background-color: #7dad49;
+}
+
+.header{
+    height: 15vh;
+}
+
+.header h1{
+    color: rgb(206, 204, 204);  
+    padding: 10px;
+    display: inline;
+}
+
+.header img{
+    width: 150px;
+    padding-top: 2px;
+}
+
+.body{
+    background-color: white;
+    height: 75vh;
+}
+
+.footer{
+    height: 10vh;
+} */
