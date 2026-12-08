@@ -1,0 +1,129 @@
+/* #region General */
+* {
+  margin: 3px;
+  padding: 3px;
+  font-family: "Inter", Arial, sans-serif;
+}
+
+body {
+  background: #151d30;
+  background: linear-gradient(
+    135deg,
+    rgba(21, 29, 48, 1) 0%,
+    rgba(47, 59, 79, 1) 100%
+  );
+  display: flex;
+  justify-content: center;
+}
+/* #endregion */
+
+/* #region Main */
+.main {
+  width: 40%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* #region title */
+.title {
+  /* background-color: #8177f322; */
+  color: white;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+.title h1 {
+}
+.title p {
+}
+/* #endregion */
+
+/* #region dashboard */
+.dashboard {
+  display: flex;
+  color: white;
+}
+
+.dashboard > * {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #4747473f;
+  border: 1px solid #686868;
+  border-radius: 12px;
+  box-shadow: #151d30 10px 10px 10px;
+}
+.points {
+}
+.moves {
+  margin-left: 20px;
+  margin-right: 20px;
+}
+.Matches {
+}
+/* #endregion */
+
+/* #region game */
+.game {
+  /* background-color: #0000005a; */
+  display: flex;
+  flex-wrap: wrap;
+  height: 60%;
+  gap: 5px;
+  background: #4747473f;
+  border: 1px solid #686868;
+  border-radius: 12px;
+  box-shadow: #151d30 10px 10px 10px;
+  margin: 20px 3px;
+}
+.card {
+  background-color: #6243e7;
+  border: 1px solid #686868;
+  border-radius: 15px;
+  flex: 1 0 20%;
+  /* height: 40%; */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 40px;
+  /* transform-style: preserve-3d; */
+  transition: transform 0.6s ease;
+  transform: rotateY(180deg);
+}
+.card span {
+  opacity: 0;
+}
+
+.card:hover {
+  transform: rotateY(0deg);
+  background: white;
+}
+.card:hover span {
+  opacity: 100;
+}
+/* #endregion */
+
+/* #region footer */
+.footer {
+  /* background-color: #8177f334; */
+  display: flex;
+  justify-content: space-between;
+}
+.status {
+  background: #4747473f;
+  border: 1px solid #686868;
+  border-radius: 12px;
+  color: white;
+}
+.restart {
+  background-color: #6243e7;
+  border: 1px solid #686868;
+  border-radius: 12px;
+  box-shadow: #151d30 5px 5px 5px;
+  color: white;
+  padding: 0px 50px;
+}
+/* #endregion */
+
+/* #endregion */

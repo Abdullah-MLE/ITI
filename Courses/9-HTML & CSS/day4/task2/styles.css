@@ -1,0 +1,120 @@
+/* #region General */
+* {
+  /* margin: 3px; */
+  padding: 3px;
+}
+
+body {
+  /* background-color: #f3efe0; */
+}
+ul {
+  list-style-type: none;
+}
+
+/* #endregion */
+
+/* #region Main */
+.main {
+  display: grid;
+  grid-template-areas: "left right";
+  grid-template-columns: 1fr 4fr;
+  /* background-color: #cce5d5; */
+}
+
+/* #region Left side */
+.left {
+  grid-area: left;
+  /* background-color: #f3c677; */
+}
+
+.logo {
+  width: 200px;
+}
+
+/* #region menu */
+.menu {
+  /* background-color: #cce5d5; */
+}
+
+.main ul li:hover {
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.main ul li:first-child {
+  font-weight: bold;
+}
+/* #endregion */
+
+/* #region Icons */
+.icons {
+  /* background-color: #cce5d5; */
+}
+
+.icons img {
+  width: 20px;
+}
+/* #endregion */
+
+/* #region Text */
+.text {
+  /* background-color: #cce5d5; */
+}
+
+.text p:first-child {
+  font-weight: bold;
+}
+/* #endregion */
+
+/* #region flickr */
+.flickr {
+  /* background-color: #cce5d5; */
+  display: grid;
+  grid-template-columns: repeat(3, max-content);
+}
+
+.flickr img {
+  width: 80px;
+}
+
+/* #endregion */
+
+/* #endregion */
+
+/* #region Right side */
+.right {
+  grid-area: right;
+  /* background-color: #f3efe0; */
+}
+
+/* #region Right navigation */
+.navigation {
+  background-color: #f3c677;
+}
+
+.navigation ul {
+  display: grid;
+  grid-auto-flow: column;
+  width: fit-content;
+}
+/* #endregion */
+
+/* #region Right images */
+.images {
+  /* background-color: #f3c677; */
+  display: grid;
+  grid-template-columns: repeat(4, max-content);
+  gap: 0px;
+  margin: 0px;
+  padding: 0px;
+}
+
+.images img {
+  width: 250px;
+  margin: 0px;
+  padding: 0px;
+}
+/* #endregion */
+
+/* #endregion */
+/* #endregion */
