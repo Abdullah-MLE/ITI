@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Day 6: Fetch Demo (User Directory)</title>
+    <style>
+      [hidden] {
+        display: none !important;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: system-ui, sans-serif;
+        margin: 0;
+        background: #f4f5f7;
+        color: #1f2330;
+      }
+      header {
+        background: #4f46e5;
+        color: #fff;
+        padding: 18px 24px;
+      }
+      header h1 {
+        margin: 0;
+        font-size: 1.3rem;
+      }
+      header p {
+        margin: 4px 0 0;
+        opacity: 0.85;
+        font-size: 0.9rem;
+      }
+      main {
+        display: grid;
+        grid-template-columns: 300px 1fr;
+        gap: 20px;
+        padding: 20px;
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+      @media (max-width: 720px) {
+        main {
+          grid-template-columns: 1fr;
+        }
+      }
+      .panel {
+        background: #fff;
+        border-radius: 10px;
+        padding: 16px;
+        border: 1px solid #e3e5ea;
+      }
+      .toolbar {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 12px;
+        flex-wrap: wrap;
+      }
+      input {
+        flex: 1;
+        padding: 8px 10px;
+        border: 1px solid #d0d3da;
+        border-radius: 6px;
+        font: inherit;
+      }
+      button {
+        padding: 8px 12px;
+        border-radius: 6px;
+        border: 1px solid #d0d3da;
+        background: #fff;
+        cursor: pointer;
+        font: inherit;
+      }
+      button.primary {
+        background: #4f46e5;
+        color: #fff;
+        border-color: #4f46e5;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .user {
+        padding: 10px;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+      .user:hover {
+        background: #f1f2f6;
+      }
+      .user.selected {
+        background: #eef0ff;
+        outline: 1px solid #4f46e5;
+      }
+      .user small {
+        display: block;
+        color: #6b7280;
+      }
+      .status {
+        padding: 10px 12px;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        margin-bottom: 12px;
+      }
+      .status.loading {
+        background: #eef2ff;
+        color: #3730a3;
+      }
+      .status.error {
+        background: #fef2f2;
+        color: #b91c1c;
+      }
+      .post {
+        border-bottom: 1px solid #eee;
+        padding: 10px 0;
+      }
+      .post h3 {
+        margin: 0 0 4px;
+        font-size: 1rem;
+        text-transform: capitalize;
+      }
+      .post p {
+        margin: 0;
+        color: #4b5563;
+        font-size: 0.9rem;
+      }
+      .spinner {
+        display: inline-block;
+        width: 14px;
+        height: 14px;
+        border: 2px solid currentColor;
+        border-right-color: transparent;
+        border-radius: 50%;
+        animation: spin 0.7s linear infinite;
+        vertical-align: -2px;
+        margin-right: 6px;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .muted {
+        color: #6b7280;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>User Directory</h1>
+      <p>
+        Day 6 demo: fetch, async/await, loading/error states, Promise.all,
+        AbortController
+      </p>
+    </header>
+
+    <main>
+      <section class="panel">
+        <div class="toolbar">
+          <input id="search" type="search" placeholder="Filter users..." />
+        </div>
+        <div class="toolbar">
+          <button id="reload" class="primary">Reload</button>
+          <button id="break-it" title="Requests a URL that returns 404">
+            Simulate error
+          </button>
+        </div>
+        <div id="users-status" class="status" hidden></div>
+        <ul id="users"></ul>
+      </section>
+
+      <section class="panel">
+        <div id="posts-status" class="status" hidden></div>
+        <div id="details">
+          <p class="muted">← Pick a user to see their posts and todos.</p>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const API = "https://jsonplaceholder.typicode.com";
+
+      // ---------- DOM ----------
+      const usersList = document.querySelector("#users");
+      const usersStatus = document.querySelector("#users-status");
+      const postsStatus = document.querySelector("#posts-status");
+      const details = document.querySelector("#details");
+      const search = document.querySelector("#search");
+      const reloadBtn = document.querySelector("#reload");
+      const breakBtn = document.querySelector("#break-it");
+
+      // ---------- STATE ----------
+      let users = [];
+      let selectedId = null;
+      let detailsController = null; // lets us cancel the previous details request
+
+      // ---------- HELPERS ----------
+      const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+      async function fetchJSON(url, options = {}) {
+        const res = await fetch(url, options);
+        if (!res.ok)
+          throw new Error(`HTTP ${res.status} ${res.statusText}`.trim());
+        return res.json();
+      }
+
+      function showStatus(el, type, message) {
+        el.hidden = false;
+        el.className = `status ${type}`;
+        el.replaceChildren();
+        if (type === "loading") {
+          const spinner = document.createElement("span");
+          spinner.className = "spinner";
+          el.append(spinner);
+        }
+        el.append(message);
+      }
+
+      function hideStatus(el) {
+        el.hidden = true;
+      }
+
+      // ---------- USERS ----------
+      async function loadUsers(url = `${API}/users`) {
+        reloadBtn.disabled = true;
+        breakBtn.disabled = true;
+        usersList.replaceChildren();
+        showStatus(usersStatus, "loading", "Loading users...");
+
+        try {
+          await sleep(400); // fake a slow network so you can SEE the loading state
+          users = await fetchJSON(url);
+          hideStatus(usersStatus);
+          renderUsers();
+        } catch (err) {
+          users = [];
+          showStatus(
+            usersStatus,
+            "error",
+            `Couldn't load users (${err.message}). Click Reload.`,
+          );
+        } finally {
+          reloadBtn.disabled = false;
+          breakBtn.disabled = false;
+        }
+      }
+
+      function renderUsers() {
+        const term = search.value.trim().toLowerCase();
+        const visible = users.filter(
+          (u) =>
+            u.name.toLowerCase().includes(term) ||
+            u.email.toLowerCase().includes(term),
+        );
+
+        usersList.replaceChildren(
+          ...visible.map((u) => {
+            const li = document.createElement("li");
+            li.className = "user";
+            li.classList.toggle("selected", u.id === selectedId);
+            li.dataset.id = u.id;
+
+            const name = document.createElement("strong");
+            name.textContent = u.name;
+            const meta = document.createElement("small");
+            meta.textContent = `${u.email} · ${u.address.city}`;
+
+            li.append(name, meta);
+            return li;
+          }),
+        );
+
+        if (users.length && !visible.length) {
+          const li = document.createElement("li");
+          li.className = "muted";
+          li.textContent = "No users match your search.";
+          usersList.append(li);
+        }
+      }
+
+      // ---------- DETAILS (posts + todos in parallel) ----------
+      async function loadDetails(userId) {
+        // Cancel the previous request if the user clicks quickly.
+        // Otherwise a slow old response could overwrite the newer one.
+        detailsController?.abort();
+        detailsController = new AbortController();
+        const { signal } = detailsController;
+
+        showStatus(postsStatus, "loading", "Loading posts and todos...");
+        details.replaceChildren();
+
+        try {
+          // Independent requests, so run them IN PARALLEL
+          const [posts, todos] = await Promise.all([
+            fetchJSON(`${API}/posts?userId=${userId}`, { signal }),
+            fetchJSON(`${API}/todos?userId=${userId}`, { signal }),
+          ]);
+
+          hideStatus(postsStatus);
+          renderDetails(userId, posts, todos);
+        } catch (err) {
+          if (err.name === "AbortError") return; // we cancelled it on purpose, so it's not an error
+          showStatus(
+            postsStatus,
+            "error",
+            `Couldn't load details (${err.message}).`,
+          );
+        }
+      }
+
+      function renderDetails(userId, posts, todos) {
+        const user = users.find((u) => u.id === userId);
+        const doneCount = todos.filter((t) => t.completed).length;
+
+        const heading = document.createElement("h2");
+        heading.textContent = user.name;
+
+        const summary = document.createElement("p");
+        summary.className = "muted";
+        summary.textContent = `${posts.length} posts · ${doneCount}/${todos.length} todos completed`;
+
+        const postEls = posts.map((p) => {
+          const article = document.createElement("article");
+          article.className = "post";
+          const h3 = document.createElement("h3");
+          h3.textContent = p.title;
+          const body = document.createElement("p");
+          body.textContent = p.body;
+          article.append(h3, body);
+          return article;
+        });
+
+        details.replaceChildren(heading, summary, ...postEls);
+      }
+
+      // ---------- EVENTS ----------
+      usersList.addEventListener("click", (e) => {
+        const li = e.target.closest(".user");
+        if (!li) return;
+        selectedId = Number(li.dataset.id);
+        renderUsers();
+        loadDetails(selectedId);
+      });
+
+      search.addEventListener("input", renderUsers);
+      reloadBtn.addEventListener("click", () => loadUsers());
+      breakBtn.addEventListener("click", () =>
+        loadUsers(`${API}/this-does-not-exist`),
+      );
+
+      // ---------- START ----------
+      loadUsers();
+    </script>
+  </body>
+</html>

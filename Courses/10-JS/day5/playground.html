@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Day 5 Playground</title>
+    <!--
+      Students:  create exercises.js next to this file and write your code there.
+      Instructor: change the src below to "solutions.js" to show the answers.
+    -->
+    <script src="exercises.js" defer></script>
+    <style>
+      :root {
+        --bg: #fff;
+        --text: #222;
+        --card: #f6f7f9;
+        --accent: #4f46e5;
+      }
+      body.dark {
+        --bg: #16181d;
+        --text: #e9e9ec;
+        --card: #22252c;
+        --accent: #818cf8;
+      }
+      [hidden] {
+        display: none !important;
+      } /* make `hidden` win over display rules */
+      body {
+        font-family: system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 24px 16px 80px;
+        transition: 0.2s;
+      }
+      section {
+        background: var(--card);
+        border-radius: 10px;
+        padding: 16px 20px;
+        margin: 18px 0;
+      }
+      h2 {
+        margin-top: 0;
+        font-size: 1.1rem;
+      }
+      button {
+        cursor: pointer;
+        padding: 6px 12px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+      }
+      .highlight {
+        color: var(--accent);
+        text-decoration: underline wavy;
+      }
+      .negative {
+        color: crimson;
+      }
+      .positive {
+        color: seagreen;
+      }
+      .warning {
+        color: darkorange;
+      }
+      .danger {
+        color: crimson;
+        font-weight: bold;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 6px 8px;
+        border-bottom: 1px solid #ddd;
+      }
+      .tabs button.active {
+        background: var(--accent);
+        color: #fff;
+        border-color: var(--accent);
+      }
+      .tab-panel {
+        padding: 10px 0;
+      }
+      .error {
+        color: crimson;
+        font-size: 0.85rem;
+        margin: 2px 0 8px;
+        min-height: 1em;
+      }
+      input.invalid {
+        border-color: crimson;
+        outline-color: crimson;
+      }
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        display: grid;
+        place-items: center;
+      }
+      .modal {
+        background: var(--bg);
+        padding: 24px;
+        border-radius: 10px;
+        width: min(90%, 360px);
+      }
+      .faq-answer {
+        margin: 6px 0 14px;
+      }
+      .faq-question {
+        width: 100%;
+        text-align: left;
+        margin-top: 6px;
+      }
+      kbd {
+        font-size: 2rem;
+        padding: 8px 16px;
+        border: 1px solid #aaa;
+        border-radius: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1 id="main-title">Day 5 Playground</h1>
+    <button id="dark-toggle">Toggle dark mode</button>
+
+    <!-- Task 1 -->
+    <section id="task1">
+      <h2>Task 1: Highlight</h2>
+      <p class="intro">
+        Click the button to change the title text and highlight it.
+      </p>
+      <button id="highlight-btn">Highlight title</button>
+    </section>
+
+    <!-- Task 2 -->
+    <section id="task2">
+      <h2>Task 2: Counter</h2>
+      <p>Count: <strong id="count">0</strong></p>
+      <div class="counter-buttons">
+        <button data-action="decrement">−</button>
+        <button data-action="reset">Reset</button>
+        <button data-action="increment">+</button>
+      </div>
+    </section>
+
+    <!-- Task 3 -->
+    <section id="task3">
+      <h2>Task 3: Character counter</h2>
+      <textarea
+        id="tweet"
+        rows="3"
+        cols="50"
+        placeholder="What's happening?"
+      ></textarea>
+      <p id="char-count">140 characters left</p>
+    </section>
+
+    <!-- Task 4 -->
+    <section id="task4">
+      <h2>Task 4: Render a table</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+          </tr>
+        </thead>
+        <tbody id="users-body"></tbody>
+      </table>
+    </section>
+
+    <!-- Task 5 -->
+    <section id="task5">
+      <h2>Task 5: Tabs</h2>
+      <div class="tabs">
+        <button class="active" data-tab="html">HTML</button>
+        <button data-tab="css">CSS</button>
+        <button data-tab="js">JavaScript</button>
+      </div>
+      <div class="tab-panel" data-panel="html">
+        HTML gives the page its structure.
+      </div>
+      <div class="tab-panel" data-panel="css" hidden>
+        CSS makes it look good.
+      </div>
+      <div class="tab-panel" data-panel="js" hidden>
+        JavaScript makes it interactive.
+      </div>
+    </section>
+
+    <!-- Task 6 -->
+    <section id="task6">
+      <h2>Task 6: Form validation</h2>
+      <form id="register-form" novalidate>
+        <input name="username" placeholder="Username" />
+        <p class="error" data-error-for="username"></p>
+        <input name="email" placeholder="Email" />
+        <p class="error" data-error-for="email"></p>
+        <input name="password" type="password" placeholder="Password" />
+        <p class="error" data-error-for="password"></p>
+        <input name="confirm" type="password" placeholder="Confirm password" />
+        <p class="error" data-error-for="confirm"></p>
+        <button type="submit">Register</button>
+      </form>
+      <p id="register-result"></p>
+    </section>
+
+    <!-- Task 7 -->
+    <section id="task7">
+      <h2>Task 7 (bonus): Modal</h2>
+      <button id="open-modal">Open modal</button>
+      <div class="modal-backdrop" id="modal" hidden>
+        <div class="modal" role="dialog" aria-modal="true">
+          <h3>Hello there 👋</h3>
+          <p>
+            Close me with the button, the Escape key, or by clicking outside.
+          </p>
+          <button id="close-modal">Close</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Task 9 -->
+    <section id="task9">
+      <h2>Task 9 (bonus): FAQ accordion</h2>
+      <div id="faq"></div>
+    </section>
+
+    <!-- Task 10 -->
+    <section id="task10">
+      <h2>Task 10 (bonus): Key viewer</h2>
+      <p>Press any key...</p>
+      <p><kbd id="key-display">?</kbd> <span id="key-info"></span></p>
+    </section>
+  </body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo App - Day 6</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app">
+      <header class="app-header">
+        <h1>My Todos</h1>
+        <button id="theme-toggle" class="icon-btn" aria-label="Toggle dark mode">🌓</button>
+      </header>
+
+      <form id="todo-form" class="todo-form" autocomplete="off">
+        <input
+          id="todo-input"
+          name="text"
+          type="text"
+          placeholder="What needs to be done?"
+          maxlength="120"
+          aria-label="New todo"
+        />
+        <select id="priority-input" class="priority-select" aria-label="Priority">
+          <option value="low">🟢 Low</option>
+          <option value="medium" selected>🟡 Medium</option>
+          <option value="high">🔴 High</option>
+        </select>
+        <input
+          id="due-input"
+          type="date"
+          aria-label="Due date"
+          title="Due date (optional)"
+        />
+        <button type="submit">Add</button>
+      </form>
+      <p id="form-error" class="form-error" hidden></p>
+
+      <div class="toolbar">
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Search todos…"
+          aria-label="Search todos"
+        />
+        <button id="mark-all-done" class="link-btn" title="Mark every todo as done">Mark all as done</button>
+      </div>
+
+      <nav class="filters" aria-label="Filter todos">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="active">Active</button>
+        <button class="filter-btn" data-filter="done">Done</button>
+      </nav>
+
+      <section class="stats" aria-live="polite">
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <p id="stats-text">You've completed 0 of 0 todos (0%)</p>
+      </section>
+
+      <ul id="todo-list" class="todo-list"></ul>
+
+      <p id="empty-state" class="empty-state" hidden>Nothing here. Enjoy your day! 🎉</p>
+
+      <footer class="app-footer">
+        <span id="counter">0 items left</span>
+        <button id="clear-done" class="link-btn">Clear completed</button>
+      </footer>
+
+      <p class="hint">Tip: double-click a todo to edit it. Drag the ⠿ handle to reorder. Press "/" to search.</p>
+    </main>
+
+    <!-- Undo toast: shown for 5 seconds after a delete -->
+    <div id="toast" class="toast" hidden>
+      <span>Todo deleted.</span>
+      <button id="undo-btn" class="toast-undo">Undo</button>
+    </div>
+
+    <!-- Blueprint for one todo item. Cloned by app.js -->
+    <template id="todo-template">
+      <li class="todo-item" draggable="true">
+        <span class="drag-handle" title="Drag to reorder">⠿</span>
+        <input type="checkbox" class="todo-check" aria-label="Mark as done" />
+        <span class="priority-dot" title="Priority"></span>
+        <span class="todo-text"></span>
+        <time class="todo-due"></time>
+        <button class="todo-delete icon-btn" aria-label="Delete todo">✕</button>
+      </li>
+    </template>
+  </body>
+</html>
