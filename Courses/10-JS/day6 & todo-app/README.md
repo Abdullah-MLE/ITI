@@ -252,25 +252,25 @@ const promise = new Promise((resolve, reject) => {
 ```
 
 ```js
-function handleTimeout(resolve, reject) {
-    const success = Math.random() > 0.3;
+function checkNumber(resolve, reject) {
+    let number = 10;
 
-    if (success) {
-        resolve({ id: 1, name: "Ali" });
+    if (number > 0) {
+        resolve("Positive number!");
     } else {
-        reject(new Error("Server unavailable"));
+        reject("Not positive!");
     }
 }
 
-function executor(resolve, reject) {
-    setTimeout(functionCallback, 1000);
+const promise = new Promise(checkNumber);
 
-    function functionCallback() {
-        handleTimeout(resolve, reject);
-    }
-}
-
-const promise = new Promise(executor);
+promise
+    .then(function (result) {
+        console.log(result);
+    })
+    .catch(function (error) {
+        console.log(error);
+    });
 ```
 
 ### Using a promise
