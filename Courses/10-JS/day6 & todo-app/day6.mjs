@@ -128,21 +128,21 @@ main()
 */
 
 // **************** Task 2: Sleep and countdown ****************
-// function sleep(ms) {
-//   return new Promise((resolve, reject) => {
-//     setTimeout(() => {
-//       resolve("ok");
-//     }, ms);
-//   });
-// }
+function sleep(ms) {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      resolve("ok");
+    }, ms);
+  });
+}
 
-// async function countdown(n) {
-//   while (n) {
-//     await sleep(1000); //.then((massage) => {})
-//     console.log(n);
-//     n = n - 1;
-//   }
-// }
+async function countdown(n) {
+  while (n) {
+    await sleep(1000); //.then((massage) => {})
+    console.log(n);
+    n = n - 1;
+  }
+}
 
 // console.log("start");
 // countdown(9);
@@ -171,14 +171,14 @@ function delayedGreeting(name, ms) {
 //   });
 
 // way 2: using async/await and try/catch
-// async function main() {
-//   try {
-//     const res2 = await delayedGreeting(undefined, 2000);
-//     console.log(res2);
-//   } catch (err) {
-//     console.log(err);
-//   }
-// }
+async function main() {
+  try {
+    const res2 = await delayedGreeting(undefined, 2000);
+    console.log(res2);
+  } catch (err) {
+    console.log(err);
+  }
+}
 
 // main();
 
@@ -327,3 +327,74 @@ async function fetchJSON(url) {
 // fetchJSON("https://jsonplaceholder.typicode.com");
 
 // ************* Task 6: Sequential vs parallel *************
+
+async function Sequential(url, ids) {
+  for (const id of ids) {
+    await fetch(`${url}/posts?userId=${id}`);
+  }
+}
+
+async function parallel(url, ids) {
+  promises = [];
+  for (const id of ids) {
+    promises[id] = fetch(`${url}/posts?userId=${id}`);
+  }
+  await Promise.all(promises);
+}
+
+async function main4() {
+  let ids = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17];
+  let url = "https://jsonplaceholder.typicode.com";
+
+  console.time("Sequential");
+  await Sequential(url, ids);
+  console.timeEnd("Sequential");
+
+  console.time("parallel");
+  await parallel(url, ids);
+  console.timeEnd("parallel");
+}
+
+// main4();
+/*
+? Resluts:
+? Sequential: 1289.18212890625 ms
+? parallel: 95.657958984375 ms
+*/
+
+// ************* Task 7: Handle errors gracefully *************
+// Write getUserSafe(id):
+// returns the user object if it's found
+// returns null and logs "User <id> not found" if the API answers with a 404
+// returns null and logs "Network problem" if fetch itself fails
+// Try it with ids 1 and 9999.
+
+async function getUserSafe(id) {
+  try {
+    let response = await fetch(
+      `https://jsonplaceholder.typicode.com/users/${id}`,
+    );
+
+    console.log(response.status);
+
+    if (response.status == 200) return id + "ok";
+    else if (response.status == 404) {
+      console.log(`User ${id} not found`);
+      return null;
+    }
+  } catch (err) {
+    console.log(err);
+  }
+}
+async function main5() {
+  console.log(await getUserSafe(1));
+  console.log(await getUserSafe(9999));
+}
+
+main5();
+
+
+
+
+
+// thats is
