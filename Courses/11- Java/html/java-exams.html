@@ -285,6 +285,7 @@
       let currentIndex = 0;
       let responses = [];
       let drafts = [];
+      const inkStateKey = "java-exams-ink-state";
 
       const escapeHTML = (value) => String(value)
         .replaceAll("&", "&amp;")
@@ -333,7 +334,7 @@
             .map(item => ({ ...item.data, _file: item.filename || "embedded", _displayName: item.data.name || item.filename || "Untitled test" }))
             .sort((a, b) => String(a._displayName).localeCompare(String(b._displayName), undefined, { numeric: true }));
           if (!tests.length) throw new Error("No valid tests were embedded. Check tests/manifest.json and the chapter JSON files.");
-          renderLibrary();
+          restoreInkPage();
         } catch (error) {
           app.innerHTML = `
             <div class="empty-state">
@@ -378,13 +379,73 @@
         });
       }
 
+      function saveInkState() {
+        if (!activeTest) return;
+        sessionStorage.setItem(inkStateKey, JSON.stringify({
+          testIndex: tests.indexOf(activeTest),
+          responses,
+          drafts,
+        }));
+      }
+
+      function navigateInkPage(page, saveState = true) {
+        if (saveState) saveInkState();
+        const url = new URL(location.href);
+        url.searchParams.set("ink-page", page);
+        location.assign(url.href);
+      }
+
+      function restoreInkPage() {
+        const url = new URL(location.href);
+        const page = url.searchParams.get("ink-page");
+        if (!page) {
+          url.searchParams.set("ink-page", "library");
+          location.replace(url.href);
+          return;
+        }
+        if (page === "library") {
+          renderLibrary();
+          return;
+        }
+
+        const match = /^test-(\d+)-question-(\d+)$/.exec(page);
+        const testIndex = match ? Number(match[1]) : -1;
+        const questionIndex = match ? Number(match[2]) - 1 : -1;
+        if (!Number.isInteger(testIndex) || !tests[testIndex] || questionIndex < 0 || questionIndex >= tests[testIndex].questions.length) {
+          url.searchParams.set("ink-page", "library");
+          location.replace(url.href);
+          return;
+        }
+
+        activeTest = tests[testIndex];
+        currentIndex = questionIndex;
+        responses = Array(activeTest.questions.length).fill(null);
+        drafts = activeTest.questions.map(() => []);
+
+        const savedState = sessionStorage.getItem(inkStateKey);
+        if (savedState) {
+          try {
+            const state = JSON.parse(savedState);
+            if (state.testIndex === testIndex &&
+                Array.isArray(state.responses) && state.responses.length === activeTest.questions.length &&
+                Array.isArray(state.drafts) && state.drafts.length === activeTest.questions.length) {
+              responses = state.responses;
+              drafts = state.drafts;
+            }
+          } catch (error) {
+            console.error("Could not restore the saved exam state.", error);
+            sessionStorage.removeItem(inkStateKey);
+          }
+        }
+        renderQuiz();
+      }
+
       function startTest(testIndex) {
         activeTest = tests[testIndex];
         currentIndex = 0;
         responses = Array(activeTest.questions.length).fill(null);
         drafts = activeTest.questions.map(() => []);
-        renderQuiz();
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        navigateInkPage(`test-${testIndex}-question-1`);
       }
 
       function scoreStats() {
@@ -396,6 +457,7 @@
       }
 
       function renderQuiz() {
+        saveInkState();
         const question = activeTest.questions[currentIndex] || {};
         const choices = question.choices && typeof question.choices === "object" ? question.choices : {};
         const choiceKeys = Object.keys(choices);
@@ -507,9 +569,7 @@
           </div>`;
 
         app.querySelector("#back-to-library").addEventListener("click", () => {
-          activeTest = null;
-          renderLibrary();
-          window.scrollTo({ top: 0, behavior: "smooth" });
+          navigateInkPage("library", false);
         });
         app.querySelectorAll("[data-jump]").forEach(button => {
           button.addEventListener("click", () => goToQuestion(Number(button.dataset.jump)));
@@ -525,6 +585,7 @@
             else selectedNow.delete(key);
             drafts[currentIndex] = [...selectedNow];
             input.closest(".choice").classList.toggle("selected", input.checked);
+            saveInkState();
           });
         });
 
@@ -556,11 +617,7 @@
       function goToQuestion(index) {
         if (index < 0 || index >= activeTest.questions.length) return;
         currentIndex = index;
-        renderQuiz();
-        const questionCard = app.querySelector(".question-card");
-        if (questionCard && window.matchMedia("(max-width: 900px)").matches) {
-          questionCard.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
+        navigateInkPage(`test-${tests.indexOf(activeTest)}-question-${index + 1}`);
       }
 
       loadQuestionBank();

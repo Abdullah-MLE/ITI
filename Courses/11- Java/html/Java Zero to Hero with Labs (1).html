@@ -460,5 +460,29 @@ window.addEventListener('hashchange',route);
 route();
 }
 </script>
+<script>
+(() => {
+  const url = new URL(location.href);
+  const page = url.hash.slice(1) || "home";
+  if (url.searchParams.get("ink-page") !== page) {
+    url.searchParams.set("ink-page", page);
+    location.replace(url.href);
+  }
+
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link) return;
+
+    const target = new URL(link.href, location.href);
+    target.searchParams.set("ink-page", target.hash.slice(1) || "home");
+    link.href = target.href;
+
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (target.href === location.href) return;
+    event.preventDefault();
+    location.assign(target.href);
+  }, true);
+})();
+</script>
 </body>
 </html>
