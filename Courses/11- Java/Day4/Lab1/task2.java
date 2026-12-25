@@ -1,0 +1,41 @@
+class Complex<T extends Number> {
+    T real;
+    T img;
+
+    Complex(T real, T img) {
+        this.real = real;
+        this.img = img;
+    }
+
+    // ? means that the other complex number can be of any type that extends Number.
+    Complex<Double> add(Complex<?> other) {
+        double newReal = this.real.doubleValue() + other.real.doubleValue();
+        double newimg = this.img.doubleValue() + other.img.doubleValue();
+        return new Complex<Double>(newReal, newimg);
+    }
+
+    Complex<Double> subtract(Complex<?> other) {
+        double newReal = this.real.doubleValue() - other.real.doubleValue();
+        double newimg = this.img.doubleValue() - other.img.doubleValue();
+        return new Complex<Double>(newReal, newimg);
+    }
+
+    void print() {
+        System.out.println(real + " + " + img + "i");
+    }
+}
+
+public class task2 {
+    public static void main(String[] args) {
+        Complex<Integer> first = new Complex<>(2, 5);
+        Complex<Double> second = new Complex<>(21.2, 32.4);
+
+        Complex<Double> sum = first.add(second);
+        System.out.print("Sum:        ");
+        sum.print();
+
+        Complex<Double> difference = second.subtract(first);
+        System.out.print("Difference: ");
+        difference.print();
+    }
+}
