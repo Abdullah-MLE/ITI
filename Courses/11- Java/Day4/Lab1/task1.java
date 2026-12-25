@@ -34,22 +34,19 @@ class Circle extends Shape {
 }
 
 public class task1 {
-    static <T extends Shape> void drawAll(ArrayList<T> list) {
+    static  void <T extends Shape> drawAll(ArrayList<T> list) {
         for (T shape : list) {
             shape.draw();
         }
     }
 
     public static void main(String[] args) {
-        ArrayList<Circle> circles = new ArrayList<>();
-        circles.add(new Circle(2));
-        circles.add(new Circle(5));
+        ArrayList<Shape> shape = new ArrayList<>();
+        shape.add(new Circle(2));
+        shape.add(new Circle(5));
+        shape.add(new Rectangle(3, 4));
+        shape.add(new Rectangle(6, 2));
 
-        ArrayList<Rectangle> rectangles = new ArrayList<>();
-        rectangles.add(new Rectangle(3, 4));
-        rectangles.add(new Rectangle(6, 2));
-
-        drawAll(circles);
-        drawAll(rectangles);
+        drawAll(shape);
     }
 }

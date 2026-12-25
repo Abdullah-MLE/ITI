@@ -19,7 +19,6 @@ class MyClass implements MyFirstFunctionalInterface {
   };
 }
 
-// task 2
 class Main {
   public static void main(String args[]) {
     // task 1, way 2  
