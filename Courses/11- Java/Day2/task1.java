@@ -14,6 +14,8 @@ Lab Exercise
 */
 import java.util.ArrayList;
 import java.util.StringTokenizer;
+import java.util.Arrays;
+import java.util.Collections;
 
 class Main {
   /*
@@ -59,6 +61,11 @@ class Main {
     return count;
 }
 
+  // way 3: using split & Collections.frequency()
+  static int countWords3(String sentence, String word) {
+    return Collections.frequency(Arrays.asList(sentence.split(" ")), word);
+  }
+
   /*
  	2. Print the tokenizers as a specific word is the delimiter using StringTokenizer class
   - input: sentence, delimiters
@@ -84,13 +91,16 @@ class Main {
     
     int res2 = countWords2("ITI develops people and ITI house of developers and ITI for people", "ITI");
     System.out.println(res2);
+
+    int res3 = countWords3("ITI develops people and ITI house of developers and ITI for people", "ITI");
+    System.out.println(res3);
     
-    StringTokenizer res3 = tokenizers("ITI develops people and ITI house of developers and ITI for peoIple", "ITI ");
-    while (res3.hasMoreTokens()) {
-      System.out.println(res3.nextToken());
+    StringTokenizer res4 = tokenizers("ITI develops people and ITI house of developers and ITI for peoIple", "ITI ");
+    while (res4.hasMoreTokens()) {
+      System.out.println(res4.nextToken());
     }
     
-    String res4 = spiltIp("123.123.43.44");
-    System.out.println(res4);
+    String res5 = spiltIp("123.123.43.44");
+    System.out.println(res5);
   }
 }

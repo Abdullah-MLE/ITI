@@ -29,15 +29,15 @@ public class task2 {
     public static void main(String[] args) {
         Complex<Integer> first = new Complex<>(2, 5);
         Complex<Double> second = new Complex<>(21.2, 32.4);
-        Complex<Float> therd = new Complex<>(21.2, 32.4);
+        Complex<Float> therd = new Complex<>(21.2f, 32.4f);
 
-        Complex<Double> sum = first.add(second);
-        System.out.print("Sum:        ");
-        sum.print();
+        Complex<Double> sum1 = first.add(second);
+        System.out.print("Sum1:        ");
+        sum1.print();
 
-        Complex<Double> sum = first.add(second);
-        System.out.print("Sum:        ");
-        sum.print();
+        Complex<Double> sum2 = first.add(second);
+        System.out.print("Sum2:        ");
+        sum2.print();
 
         Complex<Double> difference = second.subtract(first);
         System.out.print("Difference: ");

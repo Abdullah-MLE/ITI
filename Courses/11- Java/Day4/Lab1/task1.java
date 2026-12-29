@@ -34,7 +34,7 @@ class Circle extends Shape {
 }
 
 public class task1 {
-    static  void <T extends Shape> drawAll(ArrayList<T> list) {
+    static  <T extends Shape> void drawAll(ArrayList<T> list) {
         for (T shape : list) {
             shape.draw();
         }
